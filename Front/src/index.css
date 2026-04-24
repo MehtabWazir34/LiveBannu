@@ -1,1 +1,70 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+.fold-crease {
+  position: absolute;
+  top: 0; left: 0;
+  width: 54px; height: 54px;
+  z-index: 9;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fold-crease::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 0 0 54px 54px;        /* ← bottom-left triangle = crease shadow */
+  border-color: transparent transparent #c8d4f0 transparent;
+  border-bottom-right-radius: 12px;
+}
+
+/* Fold corner — the lifted page triangle */
+.fold-corner {
+  position: absolute;
+  top: 0; left: 0;                   /* ← top-right */
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 54px 54px 0 0;      /* ← top+right colored = points top-right */
+  border-color:  #f9fafb transparent transparent transparent; /* match bg-gray-50 */
+  z-index: 10;
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.12));
+  /* border-top-left-radius: 120px; */
+}
+.fold-crease2 {
+  position: absolute;
+  top: 0;
+  right: 0;              /* ← move to right */
+  width: 54px;
+  height: 54px;
+  z-index: 9;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fold-crease2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;             /* ← align right */
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 54px 54px 0;  /* ← flipped */
+  border-color: transparent #c8d4f0 transparent transparent;
+  border-bottom-left-radius: 12px; /* ← adjust radius */
+}
+
+/* Fold corner — lifted page */
+.fold-corner2 {
+  position: absolute;
+  top: 0;
+  right: 0;             /* ← move to top-right */
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 54px 0 0 54px;  /* ← flipped triangle */
+  border-color: #f9fafb transparent transparent transparent;
+  z-index: 10;
+  filter: drop-shadow(-2px 2px 3px rgba(0, 0, 0, 0.12)); /* ← shadow flipped */
+}

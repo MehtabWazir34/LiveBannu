@@ -2,7 +2,7 @@ export function INPUT({ type, placeholder, onChange, value, req, id }) {
   return (
     <input type={type} placeholder={placeholder} onChange={onChange}
       value={value} required={req} id={id}
-      className="px-3.5 py-2.5 rounded-[10px] border border-gray-200 bg-gray-50
+      className="px-3.5 py-2.5 rounded-[10px] border border-gray-400 bg-gray-50
         text-sm focus:outline-none focus:border-blue-400 focus:ring-2
         focus:ring-blue-100 focus:bg-white transition-all placeholder-gray-300" />
   );
@@ -11,7 +11,7 @@ export function INPUT({ type, placeholder, onChange, value, req, id }) {
 export function LABEL({ lblFor, lblName }) {
   return (
     <label htmlFor={lblFor}
-      className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+      className="text-[11px] font-semibold text-gray-600 uppercase tracking-wider">
       {lblName}
     </label>
   );
